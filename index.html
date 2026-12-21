@@ -1,775 +1,481 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Voice & Text AI Companion</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <style>
-    :root {
-      --purple-primary: #a855f7;
-      --purple-gradient: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
-      --text-dark: #1e1b4b;
-      --text-muted: #6b7280;
-      --glass-btn: rgba(255, 255, 255, 0.7);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ede9fe" />
+<title>Voice & Text AI Companion</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNWYzZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjN2QyZmUiLz48L2xpbmVhckdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9Im8iIGN4PSIuMzUiIGN5PSIuMyIgcj0iLjg1Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNDcyYjYiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2MwODRmYyIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjOGI1Y2Y2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGY0NmU1Ii8+PC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJoIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii43NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KPGZpbHRlciBpZD0iZyIgeD0iLTUwJSIgeT0iLTUwJSIgd2lkdGg9IjIwMCUiIGhlaWdodD0iMjAwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMjYiLz48L2ZpbHRlcj4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjgyIiByPSIxNTAiIGZpbGw9IiM4YjVjZjYiIG9wYWNpdHk9Ii41IiBmaWx0ZXI9InVybCgjZykiLz4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxNTAiIGZpbGw9InVybCgjbykiLz4KPGVsbGlwc2UgY3g9IjIzOCIgY3k9IjE4OCIgcng9Ijk2IiByeT0iNTIiIGZpbGw9InVybCgjaCkiLz4KPC9zdmc+Cg==" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<style>
+:root{
+  --purple:#a855f7; --grad:linear-gradient(135deg,#c084fc 0%,#9333ea 100%);
+  --ink:#1e1b4b; --muted:#6b7280; --glass:rgba(255,255,255,.72); --err:#dc2626;
+  --top:env(safe-area-inset-top,0px); --bot:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#8b5cf6;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+button{border:none;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+.app{position:relative;width:100%;max-width:430px;height:100dvh;overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,#f5f3ff 0%,#ede9fe 40%,#e0e7ff 75%,#dbeafe 100%)}
+@media(min-width:520px){body{padding:20px}.app{height:min(844px,calc(100dvh - 40px));border-radius:44px;box-shadow:0 25px 50px -12px rgba(0,0,0,.35)}}
+.app::before{content:'';position:absolute;top:12%;left:50%;transform:translateX(-50%);width:320px;height:320px;
+  background:radial-gradient(circle,rgba(168,85,247,.3) 0%,rgba(217,70,239,.15) 50%,rgba(255,255,255,0) 80%);filter:blur(35px);pointer-events:none;transition:opacity .4s}
 
-    body {
-      background: #8b5cf6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 12px;
-    }
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + var(--top)) 18px 0;z-index:10}
+.ibtn{width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;color:#4c1d95;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 15px rgba(0,0,0,.04);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.ibtn:active{transform:scale(.9)}
+.title{font-size:1.1rem;font-weight:700;letter-spacing:-.3px}
 
-    .phone-container {
-      width: 100%;
-      max-width: 390px;
-      height: 844px;
-      max-height: 95vh;
-      background: linear-gradient(160deg, #f5f3ff 0%, #ede9fe 40%, #e0e7ff 75%, #dbeafe 100%);
-      border-radius: 44px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px 24px 32px 24px;
-      position: relative;
-      overflow: hidden;
-    }
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 24px;z-index:5;min-height:0}
+.orb-wrapper{position:relative;width:250px;height:250px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.orb-wrapper::before{content:'';position:absolute;inset:14px;border-radius:50%;border:2px solid rgba(168,85,247,.5);opacity:0;pointer-events:none}
+.orb-wrapper.listening::before{animation:ripple 1.4s ease-out infinite}
+.orb-wrapper.listening::after{content:'';position:absolute;inset:14px;border-radius:50%;border:2px solid rgba(168,85,247,.35);opacity:0;animation:ripple 1.4s .5s ease-out infinite;pointer-events:none}
+@keyframes ripple{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+.orb{width:220px;height:220px;border-radius:50%;cursor:pointer;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 35% 30%,#f472b6 0%,#c084fc 35%,#8b5cf6 70%,#6366f1 100%);
+  box-shadow:0 20px 45px rgba(139,92,246,.45),inset -12px -12px 28px rgba(0,0,0,.25),inset 12px 12px 28px rgba(255,255,255,.7);
+  transition:box-shadow .2s}
+.orb::before{content:'';position:absolute;top:5%;left:15%;width:70%;height:40%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));pointer-events:none;z-index:3}
+.orb::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 50% 50%,rgba(244,114,182,.5),rgba(168,85,247,.35),transparent 70%);animation:swirl 8s infinite linear;mix-blend-mode:overlay}
+@keyframes swirl{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+.orb.thinking{animation:pulse 1.6s ease-in-out infinite alternate;box-shadow:0 20px 45px rgba(99,102,241,.55),inset -12px -12px 28px rgba(0,0,0,.25),inset 12px 12px 28px rgba(255,255,255,.7)}
+.orb.speaking{animation:pulse .7s ease-in-out infinite alternate;box-shadow:0 25px 55px rgba(192,132,252,.65),inset -12px -12px 28px rgba(0,0,0,.25),inset 12px 12px 28px rgba(255,255,255,.7)}
+.orb.listening{animation:pulse 1.1s ease-in-out infinite alternate}
+@keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.07)}}
 
-    /* Background Glow */
-    .phone-container::before {
-      content: '';
-      position: absolute;
-      top: 10%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, rgba(217, 70, 239, 0.15) 50%, rgba(255,255,255,0) 80%);
-      filter: blur(35px);
-      pointer-events: none;
-    }
+.prompt{font-size:.95rem;color:#4b5563;line-height:1.5;font-weight:500;max-width:320px;max-height:132px;overflow-y:auto;text-align:center;overflow-wrap:anywhere}
+.status{font-size:.85rem;color:#9333ea;font-weight:600;min-height:20px;text-align:center}
+.status.error{color:var(--err)}
+.retry{display:none;margin-top:2px;padding:7px 16px;border-radius:999px;background:var(--glass);border:1px solid rgba(220,38,38,.35);color:var(--err);font-weight:600;font-size:.82rem}
+.retry.show{display:inline-block}
 
-    /* Header */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 10;
-      margin-top: 10px;
-    }
+.dock{display:flex;align-items:center;gap:10px;padding:0 16px calc(16px + var(--bot));z-index:10}
+.pill{flex:1;min-width:0;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:0 18px;box-shadow:0 6px 20px rgba(76,29,149,.08)}
+.pill:focus-within{border-color:#c084fc;box-shadow:0 0 0 4px rgba(168,85,247,.15)}
+.pill input{width:100%;border:none;outline:none;background:none;font-size:16px;padding:14px 0;color:var(--ink)}
+.act{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(147,51,234,.35);flex-shrink:0;transition:transform .2s}
+.act:active{transform:scale(.92)}
+.act.live{background:linear-gradient(135deg,#f472b6,#e11d48)}
 
-    .icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--glass-btn);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #4c1d95;
-      font-size: 1rem;
-      cursor: pointer;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+.sheet{position:absolute;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);visibility:hidden}
+.sheet.open{visibility:visible;transform:none}
+.drawer{left:12px;right:12px;top:calc(70px + var(--top));bottom:calc(84px + var(--bot));border-radius:28px;border:1px solid #fff;box-shadow:0 15px 35px rgba(0,0,0,.12);padding:14px 14px 10px;transform:translateY(120%)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px;font-weight:700}
+.drawer-head .ibtn{width:38px;height:38px;box-shadow:none;background:#f3f4f6}
+.history{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.empty{margin:auto;color:var(--muted);font-size:.85rem;text-align:center;padding:0 20px}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:.88rem;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:4px}
+.msg.model{align-self:flex-start;background:#f3f4f6;border-bottom-left-radius:4px}
 
-    .icon-btn:active { transform: scale(0.90); }
-
-    .header-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      letter-spacing: -0.3px;
-    }
-
-    /* High-Gloss Fluid Orb Visualizer */
-    .orb-wrapper {
-      position: relative;
-      width: 250px;
-      height: 250px;
-      margin: 10px auto 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5;
-    }
-
-    .orb {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #f472b6 0%, #c084fc 35%, #8b5cf6 70%, #6366f1 100%);
-      box-shadow: 
-        0 20px 45px rgba(139, 92, 246, 0.45), 
-        inset -12px -12px 28px rgba(0,0,0,0.25), 
-        inset 12px 12px 28px rgba(255,255,255,0.7);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
-    }
-
-    /* Glass Specular Highlight Overlay */
-    .orb::before {
-      content: '';
-      position: absolute;
-      top: 5%;
-      left: 15%;
-      width: 70%;
-      height: 40%;
-      border-radius: 50%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    /* Swirling Lava Animation */
-    .orb::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle at 50% 50%, rgba(244, 114, 182, 0.5), rgba(168, 85, 247, 0.35), transparent 70%);
-      animation: rotateSwirl 8s infinite linear;
-      mix-blend-mode: overlay;
-    }
-
-    @keyframes rotateSwirl {
-      0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.12); }
-      100% { transform: rotate(360deg) scale(1); }
-    }
-
-    .orb.thinking {
-      animation: floatPulse 1.6s ease-in-out infinite alternate;
-      box-shadow: 0 20px 45px rgba(99, 102, 241, 0.55);
-    }
-
-    .orb.speaking {
-      animation: floatPulse 0.7s ease-in-out infinite alternate;
-      box-shadow: 0 25px 55px rgba(192, 132, 252, 0.65);
-    }
-
-    @keyframes floatPulse {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.08); }
-    }
-
-    .icon-btn:disabled,
-    .send-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    .chat-input:disabled {
-      opacity: 0.6;
-    }
-
-    /* Subtitle & Status Text */
-    .text-container {
-      text-align: center;
-      padding: 0 12px;
-      z-index: 10;
-      margin-bottom: auto;
-    }
-
-    .prompt-text {
-      font-size: 0.9rem;
-      color: #4b5563;
-      line-height: 1.45;
-      font-weight: 500;
-      max-width: 300px;
-      margin: 0 auto;
-      max-height: 80px;
-      overflow-y: auto;
-    }
-
-    .status-text {
-      font-size: 0.85rem;
-      color: #9333ea;
-      font-weight: 600;
-      margin-top: 10px;
-      min-height: 20px;
-    }
-
-    .status-text.error { color: #ef4444; }
-
-    /* Sliding Text Chat Drawer */
-    .chat-drawer {
-      position: absolute;
-      bottom: 110px;
-      left: 16px;
-      right: 16px;
-      top: 80px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(16px);
-      border-radius: 28px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      padding: 16px;
-      transform: translateY(120%);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .chat-drawer.open { transform: translateY(0); }
-
-    .chat-history {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-right: 4px;
-    }
-
-    .chat-msg {
-      max-width: 80%;
-      padding: 10px 14px;
-      border-radius: 18px;
-      font-size: 0.85rem;
-      line-height: 1.4;
-    }
-
-    .chat-msg.user {
-      align-self: flex-end;
-      background: var(--purple-gradient);
-      color: white;
-      border-bottom-right-radius: 4px;
-    }
-
-    .chat-msg.assistant {
-      align-self: flex-start;
-      background: #f3f4f6;
-      color: var(--text-dark);
-      border-bottom-left-radius: 4px;
-    }
-
-    .chat-input-bar {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .chat-input {
-      flex: 1;
-      padding: 12px 16px;
-      border-radius: 20px;
-      border: 1px solid #e5e7eb;
-      font-size: 0.88rem;
-      outline: none;
-      background: white;
-    }
-
-    .send-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--purple-primary);
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-
-    /* Sliding Settings Modal */
-    .api-modal {
-      position: absolute;
-      inset: 0;
-      background: rgba(245, 243, 255, 0.96);
-      backdrop-filter: blur(18px);
-      z-index: 100;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      transform: translateY(100%);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .api-modal.open { transform: translateY(0); }
-    .api-modal { overflow-y: auto; }
-
-    .field-hint {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .modal-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .modal-title { font-size: 1.4rem; font-weight: 700; color: var(--text-dark); }
-    .modal-subtitle { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.4; }
-
-    .input-group { margin-bottom: 18px; }
-    .input-label { font-size: 0.8rem; font-weight: 600; color: #4c1d95; margin-bottom: 6px; display: flex; justify-content: space-between; }
-    .input-label a { color: #9333ea; text-decoration: underline; }
-
-    .key-input {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 1px solid rgba(147, 51, 234, 0.2);
-      background: white;
-      font-size: 0.9rem;
-      color: #1e1b4b;
-      outline: none;
-    }
-
-    .save-btn {
-      width: 100%;
-      padding: 16px;
-      border-radius: 24px;
-      background: var(--purple-gradient);
-      border: none;
-      color: white;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(147, 51, 234, 0.3);
-      margin-top: 10px;
-      transition: transform 0.2s ease;
-    }
-
-    .save-btn:active { transform: scale(0.96); }
-
-    /* Bottom Control Bar */
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 10px;
-      z-index: 10;
-    }
-  </style>
+.modal{inset:0;background:rgba(245,243,255,.97);padding:calc(24px + var(--top)) 24px calc(24px + var(--bot));overflow-y:auto;transform:translateY(100%)}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.mtitle{font-size:1.4rem;font-weight:700}
+.msub{font-size:.88rem;color:var(--muted);margin-bottom:22px;line-height:1.45}
+.grp{margin-bottom:16px}
+.lbl{font-size:.8rem;font-weight:600;color:#4c1d95;margin-bottom:6px;display:flex;justify-content:space-between}
+.lbl a{color:#9333ea}
+.fld{width:100%;padding:13px 16px;border-radius:16px;border:1px solid rgba(147,51,234,.2);background:#fff;font-size:.92rem;color:var(--ink);outline:none;appearance:none;-webkit-appearance:none}
+.fld:focus{border-color:#c084fc;box-shadow:0 0 0 4px rgba(168,85,247,.15)}
+.hint{font-size:.74rem;color:var(--muted);margin-top:6px;line-height:1.4}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:.9rem;font-weight:600}
+.row small{display:block;font-weight:400;color:var(--muted);font-size:.74rem;margin-top:2px}
+.sw{position:relative;width:48px;height:28px;flex-shrink:0}
+.sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.sw span{position:absolute;inset:0;border-radius:999px;background:#d1d5db;transition:.2s;pointer-events:none}
+.sw span::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked+span{background:#9333ea}
+.sw input:checked+span::after{transform:translateX(20px)}
+.sw input:focus-visible+span{outline:3px solid #7c3aed;outline-offset:2px}
+.save{width:100%;padding:16px;border-radius:24px;background:var(--grad);color:#fff;font-size:1rem;font-weight:600;box-shadow:0 10px 25px rgba(147,51,234,.3);margin-top:8px;transition:transform .2s}
+.save:active{transform:scale(.97)}
+.erase{width:100%;padding:12px;margin-top:10px;color:var(--err);font-weight:600;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<div class="app" id="app">
+  <header>
+    <button class="ibtn" id="settings-btn" aria-label="Open settings"><svg class="i" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
+    <div class="title">Voice Chat</div>
+    <button class="ibtn" id="reset-btn" aria-label="Clear conversation"><svg class="i" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+  </header>
 
-  <div class="phone-container">
-    <header>
-      <button class="icon-btn" id="settings-btn" aria-label="Open settings"><i class="fa-solid fa-gear"></i></button>
-      <div class="header-title">Voice Chat</div>
-      <button class="icon-btn" id="reset-btn" aria-label="Reset conversation"><i class="fa-solid fa-rotate-right"></i></button>
-    </header>
+  <main class="stage">
+    <div class="orb-wrapper" id="wrap"><div class="orb" id="orb" role="button" tabindex="0" aria-label="Tap to talk, or to stop"></div></div>
+    <div class="prompt" id="prompt" aria-live="polite">Tap the orb and speak, or type below.</div>
+    <div class="status" id="status" aria-live="polite">Ready</div>
+    <button class="retry" id="retry-btn">Try again</button>
+  </main>
 
-    <div class="orb-wrapper">
-      <div class="orb" id="orb"></div>
-    </div>
-
-    <div class="text-container">
-      <div class="prompt-text" id="transcript">"Type a message to start talking."</div>
-      <div class="status-text" id="status-text">Idle</div>
-    </div>
-
-    <!-- Text Chat Drawer -->
-    <div class="chat-drawer open" id="chat-drawer">
-      <div class="chat-history" id="chat-history"></div>
-      <div class="chat-input-bar">
-        <input type="text" class="chat-input" id="text-input" placeholder="Type a message..." aria-label="Message input" />
-        <button class="send-btn" id="send-btn" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
-      </div>
-    </div>
-
-    <!-- Bottom Controls -->
-    <div class="controls">
-      <button class="icon-btn" id="trash-btn" aria-label="Clear conversation"><i class="fa-regular fa-trash-can"></i></button>
-    </div>
-
-    <!-- Sliding Settings Modal -->
-    <div class="api-modal" id="api-modal">
-      <div class="modal-header-row">
-        <div class="modal-title">Setup Your Assistant</div>
-        <button class="icon-btn" id="close-settings-btn" style="width:36px; height:36px;" aria-label="Close settings"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="modal-subtitle">Paste your Google Gemini API key to get started.</div>
-
-      <div class="input-group">
-        <div class="input-label">
-          <span>Gemini API Key</span>
-          <a href="https://aistudio.google.com/app/apikey" target="_blank">Get Key</a>
-        </div>
-        <input type="password" id="gemini-key-input" class="key-input" placeholder="AIzaSy..." />
-        <div class="field-hint">Required for voice input, voice output, and chat.</div>
-      </div>
-
-      <button class="save-btn" id="save-keys-btn">Save & Continue</button>
-    </div>
+  <div class="dock">
+    <button class="ibtn" id="history-btn" aria-label="Show conversation"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+    <div class="pill"><input id="text-input" type="text" placeholder="Type a message" autocomplete="off" enterkeyhint="send" aria-label="Message" /></div>
+    <button class="act" id="act-btn" aria-label="Talk"></button>
   </div>
 
-  <script type="module">
-    import { GoogleGenAI } from "https://esm.run/@google/genai";
+  <section class="sheet drawer" id="drawer" aria-label="Conversation">
+    <div class="drawer-head"><span>Conversation</span><button class="ibtn" id="drawer-close" aria-label="Close conversation"><svg class="i" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="history" id="history"></div>
+  </section>
 
-    const modal = document.getElementById('api-modal');
-    const geminiInput = document.getElementById('gemini-key-input');
-    const saveBtn = document.getElementById('save-keys-btn');
-    const settingsBtn = document.getElementById('settings-btn');
-    const closeSettingsBtn = document.getElementById('close-settings-btn');
+  <section class="sheet modal" id="modal" role="dialog" aria-label="Settings">
+    <div class="mhead"><div class="mtitle">Settings</div><button class="ibtn" id="modal-close" style="width:38px;height:38px" aria-label="Close settings"><svg class="i" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="msub">Paste your Google Gemini API key to get started. It stays in this browser and goes straight to Google.</div>
 
-    const orb = document.getElementById('orb');
-    const statusText = document.getElementById('status-text');
-    const transcript = document.getElementById('transcript');
-    const trashBtn = document.getElementById('trash-btn');
-    const resetBtn = document.getElementById('reset-btn');
+    <div class="grp">
+      <div class="lbl"><span>Gemini API key</span><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a free key</a></div>
+      <input type="password" class="fld" id="key-input" placeholder="AIzaSy..." autocomplete="off" />
+    </div>
+    <div class="grp">
+      <div class="lbl"><span>Brain</span></div>
+      <select class="fld" id="model-select"><option value="fast">Fast (lighter, quicker replies)</option><option value="smart">Smart (deeper answers)</option></select>
+    </div>
+    <div class="grp">
+      <div class="lbl"><span>Voice</span></div>
+      <select class="fld" id="tts-select"><option value="gemini">Gemini voice (natural)</option><option value="device">Device voice (free, instant)</option><option value="off">Muted (text only)</option></select>
+      <select class="fld" id="voice-select" style="margin-top:8px"><option>Kore</option><option>Puck</option><option>Charon</option><option>Aoede</option><option>Fenrir</option><option>Zephyr</option></select>
+      <div class="hint">Gemini voices use extra quota. If one fails, the app falls back to your device voice.</div>
+    </div>
+    <div class="row"><div>Hands-free<small>Listen again automatically after each reply</small></div><label class="sw"><input type="checkbox" id="hands-toggle" aria-label="Hands-free"><span></span></label></div>
 
-    const textInput = document.getElementById('text-input');
-    const sendBtn = document.getElementById('send-btn');
-    const chatHistory = document.getElementById('chat-history');
+    <button class="save" id="save-btn">Save & continue</button>
+    <button class="erase" id="erase-btn">Erase key and conversation</button>
+  </section>
+</div>
 
-    let history = [];
-    let savedGeminiKey = localStorage.getItem('gemini_key') || "";
+<script>
+const $ = id => document.getElementById(id);
+const API = 'https://generativelanguage.googleapis.com/v1beta/models';
+const MODELS = { fast: 'gemini-3.5-flash-lite', smart: 'gemini-3.8-flash' };
+const TTS_MODEL = 'gemini-3.1-flash-tts-preview';
 
-    const ORB_STATES = ['thinking', 'speaking'];
-    function setOrbState(state) {
-      ORB_STATES.forEach(s => orb.classList.remove(s));
-      if (state) orb.classList.add(state);
-    }
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const cfg = {
+  key: store.get('gemini_key', ''),
+  model: store.get('model_choice', 'fast'),
+  tts: store.get('tts_mode', 'gemini'),
+  voice: store.get('voice_name', 'Kore'),
+  hands: store.get('hands_free', '0') === '1'
+};
+let history = [];
+try { const h = JSON.parse(store.get('chat_history', '[]')); if (Array.isArray(h)) history = h.filter(m => m && m.parts && m.parts[0]); } catch (e) {}
 
-    function setBusy(busy) {
-      sendBtn.disabled = busy;
-      textInput.disabled = busy;
-    }
+const ICON_MIC = '<svg class="i" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>';
+const ICON_SEND = '<svg class="i" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
+const ICON_STOP = '<svg class="i" viewBox="0 0 24 24" style="fill:currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
 
-    function saveHistory() {
-      try {
-        localStorage.setItem('chat_history', JSON.stringify(history));
-      } catch (e) {
-        console.error("Could not save chat history:", e);
-      }
-    }
+/* ---------- state ---------- */
+let state = 'idle', busy = false, lastText = '', reqCtrl = null, speakToken = 0, lastErrCode = '';
+const orb = $('orb'), wrap = $('wrap'), statusEl = $('status'), promptEl = $('prompt'), retryBtn = $('retry-btn'), input = $('text-input'), act = $('act-btn');
+const LABEL = { idle: 'Ready', listening: 'Listening...', thinking: 'Thinking...', speaking: 'Speaking...' };
 
-    function loadHistory() {
-      try {
-        const raw = localStorage.getItem('chat_history');
-        if (!raw) return;
-        const saved = JSON.parse(raw);
-        if (!Array.isArray(saved)) return;
-        saved.forEach(entry => {
-          const text = entry.parts && entry.parts[0] ? entry.parts[0].text : "";
-          renderMessage(entry.role, text);
-          history.push(entry);
-        });
-        if (history.length) {
-          const last = history[history.length - 1];
-          transcript.innerText = last.parts[0].text;
-        }
-      } catch (e) {
-        console.error("Could not load chat history:", e);
-      }
-    }
+function setState(s) {
+  state = s;
+  orb.className = 'orb' + (s !== 'idle' ? ' ' + s : '');
+  wrap.className = 'orb-wrapper' + (s === 'listening' ? ' listening' : '');
+  statusEl.classList.remove('error');
+  statusEl.textContent = cfg.key || s !== 'idle' ? LABEL[s] : 'Add your API key in settings';
+  syncAct();
+}
+function showError(msg, canRetry) {
+  statusEl.classList.add('error');
+  statusEl.textContent = msg;
+  retryBtn.classList.toggle('show', !!canRetry);
+}
+function syncAct() {
+  const typing = input.value.trim().length > 0;
+  const live = state === 'listening' || state === 'speaking' || state === 'thinking';
+  act.classList.toggle('live', live && !typing);
+  if (typing) { act.innerHTML = ICON_SEND; act.setAttribute('aria-label', 'Send message'); }
+  else if (live) { act.innerHTML = ICON_STOP; act.setAttribute('aria-label', 'Stop'); }
+  else { act.innerHTML = ICON_MIC; act.setAttribute('aria-label', 'Talk'); }
+}
 
-    if (!savedGeminiKey) {
-      modal.classList.add('open');
-    } else {
-      geminiInput.value = savedGeminiKey;
-      statusText.innerText = "Ready";
-    }
+/* ---------- history view ---------- */
+function bubble(role, text) {
+  $('history').querySelector('.empty')?.remove();
+  const d = document.createElement('div');
+  d.className = 'msg ' + (role === 'user' ? 'user' : 'model');
+  d.textContent = text;
+  $('history').appendChild(d);
+  $('history').scrollTop = $('history').scrollHeight;
+}
+function renderHistory() {
+  $('history').innerHTML = '';
+  if (!history.length) {
+    const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Nothing here yet. Say hi.'; $('history').appendChild(e);
+  }
+  history.forEach(m => bubble(m.role, m.parts[0].text));
+  const last = history[history.length - 1];
+  if (last) promptEl.textContent = last.parts[0].text;
+}
+function saveHistory() { history = history.slice(-100); store.set('chat_history', JSON.stringify(history)); }
 
-    loadHistory();
+/* ---------- gemini ---------- */
+function describe(e) {
+  if (e && e.name === 'AbortError') return 'Request timed out. Check your connection.';
+  if (e && e.status) {
+    const m = { 400: 'Request rejected. The key may be invalid.', 401: 'Invalid API key. Check settings.', 403: 'Invalid API key or no access. Check settings.', 404: 'Model not found. Try the other Brain option in settings.', 429: 'Quota limit reached. Wait a minute and retry.', 503: 'Model overloaded. Try again in a moment.' }[e.status] || (e.status >= 500 ? 'Google servers failed. Try again shortly.' : 'API error ' + e.status + '.');
+    return m;
+  }
+  return 'Connection lost. Check your internet.';
+}
 
-    settingsBtn.onclick = () => modal.classList.add('open');
-    closeSettingsBtn.onclick = () => modal.classList.remove('open');
-
-    saveBtn.onclick = () => {
-      savedGeminiKey = geminiInput.value.trim();
-
-      if (!savedGeminiKey) {
-        showError("Please paste your Gemini API key first.");
-        return;
-      }
-
-      localStorage.setItem('gemini_key', savedGeminiKey);
-      modal.classList.remove('open');
-      statusText.classList.remove('error');
-      statusText.innerText = "Ready";
-    };
-
-    trashBtn.onclick = resetConversation;
-    resetBtn.onclick = resetConversation;
-
-    function resetConversation() {
-      history = [];
-      localStorage.removeItem('chat_history');
-      chatHistory.innerHTML = "";
-      transcript.innerText = '"Type a message to start talking."';
-      statusText.classList.remove('error');
-      statusText.innerText = "Ready";
-      window.speechSynthesis.cancel();
-      if (typeof stopStreamedAudio === 'function') stopStreamedAudio();
-      setBusy(false);
-      setOrbState(null);
-    }
-
-    function showError(msg) {
-      statusText.classList.add('error');
-      statusText.innerText = msg;
-    }
-
-    function renderMessage(role, text) {
-      const msgDiv = document.createElement('div');
-      msgDiv.className = `chat-msg ${role === 'user' ? 'user' : 'assistant'}`;
-      msgDiv.innerText = text;
-      chatHistory.appendChild(msgDiv);
-      chatHistory.scrollTop = chatHistory.scrollHeight;
-    }
-
-    function appendMessage(role, text) {
-      history.push({ role, parts: [{ text }] });
-      renderMessage(role, text);
-      saveHistory();
-    }
-
-    async function tryGemini(userText, formattedHistory) {
-      const genAI = new GoogleGenAI({ apiKey: savedGeminiKey });
-      const models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
-      let lastErr = null;
-
-      for (const modelName of models) {
-        const maxAttempts = 2;
-        for (let attempt = 0; attempt < maxAttempts; attempt++) {
-          try {
-            const chat = genAI.chats.create({
-              model: modelName,
-              config: {
-                systemInstruction: "You are a warm, casual AI friend. Keep replies concise under 2 sentences."
-              },
-              history: formattedHistory
-            });
-
-            const result = await chat.sendMessageStream({ message: userText });
-
-            let fullResponse = "";
-            for await (const chunk of result) {
-              fullResponse += chunk.text;
-            }
-            return fullResponse;
-
-          } catch (err) {
-            lastErr = err;
-            const msg = String(err && err.message ? err.message : err);
-            const overloaded = msg.includes("503") || msg.toLowerCase().includes("overloaded") || msg.toLowerCase().includes("unavailable");
-            if (overloaded && attempt < maxAttempts - 1) {
-              statusText.innerText = `Model busy, retrying...`;
-              await new Promise(r => setTimeout(r, 400));
-              continue;
-            }
-            if (overloaded) break; // try next model in the list
-            throw err; // non-overload error: stop immediately
-          }
-        }
-      }
-      throw lastErr;
-    }
-
-    async function handleUserMessage(userText) {
-      if (!userText.trim()) return;
-
-      appendMessage('user', userText);
-      transcript.innerText = `"${userText}"`;
-      statusText.classList.remove('error');
-      statusText.innerText = "Thinking...";
-      setBusy(true);
-      setOrbState('thinking');
-
-      if (!navigator.onLine) {
-        showError("Offline: Check internet connection.");
-        setBusy(false);
-        setOrbState(null);
-        return;
-      }
-
-      const formattedHistory = history.slice(0, -1).map(h => ({
-        role: h.role === 'user' ? 'user' : 'model',
-        parts: h.parts
-      }));
-
-      let fullResponse = null;
-
-      if (savedGeminiKey) {
-        try {
-          fullResponse = await tryGemini(userText, formattedHistory);
-        } catch (err) {
-          parseAPIError(err);
-          setBusy(false);
-          setOrbState(null);
-          return;
-        }
-      }
-
-      if (fullResponse === null) {
-        showError("No API key configured. Check Settings.");
-        setBusy(false);
-        setOrbState(null);
-        return;
-      }
-
-      appendMessage('model', fullResponse);
-      transcript.innerText = fullResponse;
-      setBusy(false);
-      setOrbState(null);
-      speak(fullResponse);
-    }
-
-    function parseAPIError(err) {
-      console.error("Gemini API error:", err);
-      const errStr = String(err && err.message ? err.message : err).toLowerCase();
-      if (errStr.includes("403") || errStr.includes("api_key_invalid") || errStr.includes("invalid key")) {
-        showError("Invalid API Key. Check Settings.");
-      } else if (errStr.includes("429") || errStr.includes("resource_exhausted") || errStr.includes("quota")) {
-        showError("Quota Limit Reached.");
-      } else if (errStr.includes("503") || errStr.includes("overloaded") || errStr.includes("unavailable")) {
-        showError("Model overloaded. Please try again in a moment.");
-      } else {
-        showError("API error: " + String(err && err.message ? err.message : err).slice(0, 120));
-      }
-    }
-
-    sendBtn.onclick = () => {
-      const text = textInput.value;
-      textInput.value = "";
-      handleUserMessage(text);
-    };
-
-    textInput.onkeypress = (e) => {
-      if (e.key === 'Enter') sendBtn.click();
-    };
-
-    let cachedVoices = [];
-    window.speechSynthesis && (window.speechSynthesis.onvoiceschanged = () => {
-      cachedVoices = window.speechSynthesis.getVoices();
+async function sse(model, body, onEvent, ctrl) {
+  let tm; const arm = () => { clearTimeout(tm); tm = setTimeout(() => ctrl.abort(), 30000); }; arm();
+  try {
+    const r = await fetch(`${API}/${model}:streamGenerateContent?alt=sse`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
+      body: JSON.stringify(body), signal: ctrl.signal
     });
-
-    function speakWithBrowserVoice(text) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(v =>
-        v.name.includes("Google US English") ||
-        v.name.includes("Natural") ||
-        v.name.includes("Samantha") ||
-        (v.lang.startsWith("en") && v.localService === false)
-      );
-      if (preferredVoice) utterance.voice = preferredVoice;
-      utterance.pitch = 1.0;
-      utterance.rate = 1.0;
-      utterance.onstart = () => { statusText.innerText = "Speaking..."; setOrbState('speaking'); };
-      utterance.onend = () => { statusText.innerText = "Ready"; setOrbState(null); };
-      window.speechSynthesis.speak(utterance);
-    }
-
-    let audioCtx = null;
-    let activeSources = [];
-
-    function getAudioContext() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      return audioCtx;
-    }
-
-    function stopStreamedAudio() {
-      activeSources.forEach(s => { try { s.stop(); } catch (e) {} });
-      activeSources = [];
-    }
-
-    async function speak(text) {
-      stopStreamedAudio();
-      window.speechSynthesis.cancel();
-
-      if (savedGeminiKey) {
-        try {
-          const genAI = new GoogleGenAI({ apiKey: savedGeminiKey });
-          const stream = await genAI.models.generateContentStream({
-            model: "gemini-3.1-flash-tts-preview",
-            contents: text,
-            config: {
-              responseModalities: ['AUDIO'],
-              speechConfig: {
-                voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } }
-              }
-            }
-          });
-
-          const ctx = getAudioContext();
-          if (ctx.state === 'suspended') await ctx.resume();
-
-          let nextStartTime = ctx.currentTime;
-          let gotChunk = false;
-          let pendingSources = 0;
-          let streamDone = false;
-
-          const checkFinished = () => {
-            if (streamDone && pendingSources === 0) { statusText.innerText = "Ready"; setOrbState(null); }
-          };
-
-          for await (const chunk of stream) {
-            const data = chunk.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-            if (!data) continue;
-
-            if (!gotChunk) { gotChunk = true; statusText.innerText = "Speaking..."; setOrbState('speaking'); }
-
-            const pcmBytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
-            const sampleCount = pcmBytes.length / 2;
-            const view = new DataView(pcmBytes.buffer);
-            const float32 = new Float32Array(sampleCount);
-            for (let i = 0; i < sampleCount; i++) {
-              float32[i] = view.getInt16(i * 2, true) / 32768;
-            }
-
-            const audioBuffer = ctx.createBuffer(1, sampleCount, 24000);
-            audioBuffer.copyToChannel(float32, 0);
-
-            const source = ctx.createBufferSource();
-            source.buffer = audioBuffer;
-            source.connect(ctx.destination);
-
-            const startAt = Math.max(nextStartTime, ctx.currentTime);
-            source.start(startAt);
-            nextStartTime = startAt + audioBuffer.duration;
-
-            activeSources.push(source);
-            pendingSources++;
-            source.onended = () => {
-              pendingSources--;
-              activeSources = activeSources.filter(s => s !== source);
-              checkFinished();
-            };
-          }
-
-          streamDone = true;
-          checkFinished();
-
-          if (!gotChunk) throw new Error("No audio returned from TTS model");
-          return;
-
-        } catch (err) {
-          console.error("Gemini TTS failed, falling back to browser voice:", err);
-        }
+    if (!r.ok) { let d = ''; try { d = (await r.json()).error.message; } catch (e) {} throw { status: r.status, detail: d }; }
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break; arm();
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n'); buf = lines.pop();
+      for (const ln of lines) {
+        if (!ln.startsWith('data:')) continue;
+        let j; try { j = JSON.parse(ln.slice(5)); } catch (e) { continue; }
+        onEvent(j);
       }
-
-      speakWithBrowserVoice(text);
     }
-  </script>
+  } finally { clearTimeout(tm); }
+}
 
+function systemPrompt() {
+  return `You are a warm, quick-witted AI friend in a spoken conversation. You are an AI and say so plainly if asked; never claim to be human, and never claim abilities you lack (you cannot browse the web or see the screen).
+Your replies are read aloud: plain conversational speech, no markdown, lists or emojis. Default to one to three short sentences, and go longer only when asked for detail or the question needs it.
+Match the user's mood. If they sound distressed, be steady and kind and encourage them to reach someone they trust; if there is any danger, suggest local emergency services.
+If you are unsure, say so. Do not invent facts.
+Current time: ${new Date().toString()}`;
+}
+
+async function askModel(text, onText, ctrl) {
+  const prior = history.slice(-20).map(h => ({ role: h.role, parts: h.parts }));
+  while (prior.length && prior[0].role !== 'user') prior.shift();
+  const body = { system_instruction: { parts: [{ text: systemPrompt() }] }, contents: [...prior, { role: 'user', parts: [{ text }] }], generationConfig: { maxOutputTokens: 1024 } };
+  const order = [MODELS[cfg.model] || MODELS.fast, MODELS[cfg.model === 'smart' ? 'fast' : 'smart']];
+  let lastErr;
+  for (const model of order) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let acc = '';
+      try {
+        await sse(model, body, j => {
+          const p = j.candidates?.[0]?.content?.parts;
+          if (p) { acc += p.map(x => x.text ?? '').join(''); onText(acc); }
+          if (j.promptFeedback?.blockReason && !acc) throw { block: j.promptFeedback.blockReason };
+        }, ctrl);
+        return acc;
+      } catch (e) {
+        lastErr = e;
+        if (ctrl.cancelled) throw e;
+        if (e && e.block) throw { msg: 'That message was blocked by the content filter. Try rephrasing.' };
+        if (e && e.status === 503) { if (attempt === 0) { statusEl.textContent = 'Model busy, retrying...'; await new Promise(r => setTimeout(r, 500)); continue; } break; }
+        throw e;
+      }
+    }
+  }
+  throw lastErr;
+}
+
+/* ---------- send flow ---------- */
+function send(text) {
+  text = text.trim();
+  if (!text || busy) return;
+  if (!cfg.key) { openModal(); return; }
+  unlockAudio(); stopSpeaking(); stopListening();
+  lastText = text;
+  bubble('user', text);
+  run(text);
+}
+
+async function run(text) {
+  busy = true; retryBtn.classList.remove('show');
+  promptEl.textContent = '“' + text + '”';
+  setState('thinking');
+  if (!navigator.onLine) { busy = false; setState('idle'); showError('Offline. Check your internet connection.', true); return; }
+  const ctrl = reqCtrl = new AbortController();
+  let reply = '';
+  try {
+    reply = (await askModel(text, t => { promptEl.textContent = t; }, ctrl)).trim();
+  } catch (e) {
+    busy = false;
+    if (ctrl.cancelled) { setState('idle'); return; }
+    console.error('Gemini error:', e);
+    setState('idle'); showError(e && e.msg ? e.msg : describe(e), true);
+    return;
+  }
+  busy = false;
+  if (!reply) { setState('idle'); showError('No response generated. Try rephrasing.', true); return; }
+  history.push({ role: 'user', parts: [{ text }] }, { role: 'model', parts: [{ text: reply }] });
+  saveHistory();
+  bubble('model', reply);
+  promptEl.textContent = reply;
+  speak(reply);
+}
+
+/* ---------- speech out ---------- */
+let audioCtx = null, sources = [], voices = [];
+if ('speechSynthesis' in window) { const lv = () => { voices = speechSynthesis.getVoices(); }; lv(); speechSynthesis.onvoiceschanged = lv; }
+function unlockAudio() {
+  try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
+}
+function stopSpeaking() {
+  speakToken++;
+  sources.forEach(s => { try { s.stop(); } catch (e) {} }); sources = [];
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (state === 'speaking') setState('idle');
+}
+function endSpeech(token) {
+  if (token !== speakToken) return;
+  setState('idle');
+  if (cfg.hands) startListening();
+}
+async function speak(text) {
+  const token = ++speakToken;
+  if (cfg.tts === 'off') { endSpeech(token); return; }
+  if (cfg.tts === 'gemini' && cfg.key) {
+    try { await geminiSpeak(text, token); return; }
+    catch (e) { if (token !== speakToken) return; console.warn('Gemini voice failed, using device voice:', e); }
+  }
+  deviceSpeak(text, token);
+}
+function deviceSpeak(text, token) {
+  if (!('speechSynthesis' in window)) { endSpeech(token); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[*_`#>]/g, ''));
+  const v = voices.find(x => /Google US English|Natural|Samantha/i.test(x.name)) || voices.find(x => /^en/i.test(x.lang) && x.localService === false);
+  if (v) u.voice = v;
+  u.onstart = () => { if (token === speakToken) setState('speaking'); };
+  u.onend = u.onerror = () => endSpeech(token);
+  speechSynthesis.speak(u);
+}
+async function geminiSpeak(text, token) {
+  const ctx = audioCtx || (unlockAudio(), audioCtx);
+  if (!ctx) throw new Error('No audio');
+  const ctrl = new AbortController();
+  let next = 0, got = false, pending = 0, done = false;
+  const finish = () => { if (done && pending === 0 && token === speakToken) endSpeech(token); };
+  const body = { contents: [{ parts: [{ text: text.replace(/[*_`#>]/g, '') }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cfg.voice } } } } };
+  await sse(TTS_MODEL, body, j => {
+    if (token !== speakToken) { ctrl.abort(); return; }
+    const inl = j.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+    if (!inl || !inl.data) return;
+    if (!got) { got = true; setState('speaking'); next = ctx.currentTime; }
+    const rate = +((/rate=(\d+)/.exec(inl.mimeType || '') || [])[1]) || 24000;
+    const bytes = Uint8Array.from(atob(inl.data), c => c.charCodeAt(0));
+    const n = Math.floor(bytes.length / 2), view = new DataView(bytes.buffer), f32 = new Float32Array(n);
+    for (let i = 0; i < n; i++) f32[i] = view.getInt16(i * 2, true) / 32768;
+    const buf = ctx.createBuffer(1, n, rate); buf.copyToChannel(f32, 0);
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+    const at = Math.max(next, ctx.currentTime); src.start(at); next = at + buf.duration;
+    sources.push(src); pending++;
+    src.onended = () => { pending--; sources = sources.filter(s => s !== src); finish(); };
+  }, ctrl);
+  if (token !== speakToken) return;
+  if (!got) throw new Error('No audio returned');
+  done = true; finish();
+}
+
+/* ---------- speech in ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, heard = '';
+function startListening() {
+  if (!SR) { showError('Voice input is not supported in this browser. Type instead.'); input.focus(); return; }
+  if (!cfg.key) { openModal(); return; }
+  if (busy || state === 'listening') return;
+  unlockAudio(); stopSpeaking(); retryBtn.classList.remove('show');
+  heard = ''; lastErrCode = '';
+  rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = false;
+  rec.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript; heard = t; promptEl.textContent = '“' + t + '”'; };
+  rec.onerror = e => { lastErrCode = e.error; };
+  rec.onend = () => {
+    if (state !== 'listening') return;
+    const t = heard.trim();
+    if (t) { setState('idle'); send(t); return; }
+    setState('idle');
+    if (lastErrCode === 'not-allowed' || lastErrCode === 'service-not-allowed') showError('Microphone blocked. Allow access in your browser settings.');
+    else if (lastErrCode === 'no-speech' || !lastErrCode) statusEl.textContent = "Didn't catch that. Tap to try again.";
+  };
+  try { rec.start(); setState('listening'); } catch (e) { setState('idle'); }
+}
+function stopListening() { if (rec) { const r = rec; rec = null; try { r.onend = null; r.abort(); } catch (e) {} } if (state === 'listening') setState('idle'); }
+function finishListening() { if (rec) { try { rec.stop(); } catch (e) {} } }
+
+/* ---------- interactions ---------- */
+function cancelAll() {
+  if (state === 'thinking' && reqCtrl) { reqCtrl.cancelled = true; reqCtrl.abort(); busy = false; setState('idle'); }
+  else if (state === 'speaking') stopSpeaking();
+  else if (state === 'listening') finishListening();
+}
+function orbTap() {
+  if (state === 'idle') { input.value ? send(input.value) : startListening(); }
+  else cancelAll();
+}
+orb.addEventListener('click', orbTap);
+orb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); orbTap(); } });
+act.addEventListener('click', () => {
+  if (input.value.trim()) { const t = input.value; input.value = ''; syncAct(); send(t); }
+  else orbTap();
+});
+input.addEventListener('input', syncAct);
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { const t = input.value; input.value = ''; syncAct(); send(t); } });
+retryBtn.addEventListener('click', () => { if (lastText && !busy) { unlockAudio(); run(lastText); } });
+
+const drawer = $('drawer'), modal = $('modal');
+const openDrawer = () => { drawer.classList.add('open'); $('history').scrollTop = $('history').scrollHeight; };
+const closeDrawer = () => drawer.classList.remove('open');
+$('history-btn').addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
+$('drawer-close').addEventListener('click', closeDrawer);
+
+function openModal() {
+  $('key-input').value = cfg.key; $('model-select').value = cfg.model; $('tts-select').value = cfg.tts; $('voice-select').value = cfg.voice; $('hands-toggle').checked = cfg.hands;
+  $('voice-select').style.display = $('tts-select').value === 'gemini' ? '' : 'none';
+  modal.classList.add('open');
+}
+const closeModal = () => modal.classList.remove('open');
+$('settings-btn').addEventListener('click', openModal);
+$('modal-close').addEventListener('click', () => { if (cfg.key) closeModal(); else showError('Add a key to start chatting.'); });
+$('tts-select').addEventListener('change', e => { $('voice-select').style.display = e.target.value === 'gemini' ? '' : 'none'; });
+$('save-btn').addEventListener('click', () => {
+  const k = $('key-input').value.trim();
+  if (!k) { $('key-input').focus(); $('key-input').style.borderColor = '#dc2626'; return; }
+  $('key-input').style.borderColor = '';
+  cfg.key = k; cfg.model = $('model-select').value; cfg.tts = $('tts-select').value; cfg.voice = $('voice-select').value; cfg.hands = $('hands-toggle').checked;
+  store.set('gemini_key', cfg.key); store.set('model_choice', cfg.model); store.set('tts_mode', cfg.tts); store.set('voice_name', cfg.voice); store.set('hands_free', cfg.hands ? '1' : '0');
+  closeModal(); setState('idle');
+});
+$('erase-btn').addEventListener('click', () => {
+  if (!confirm('Erase your API key and the saved conversation from this browser?')) return;
+  ['gemini_key', 'chat_history'].forEach(store.del); cfg.key = ''; history = []; stopSpeaking(); stopListening(); renderHistory();
+  promptEl.textContent = 'Tap the orb and speak, or type below.'; setState('idle'); openModal();
+});
+$('reset-btn').addEventListener('click', () => {
+  if (history.length && !confirm('Clear this conversation?')) return;
+  history = []; store.del('chat_history'); stopSpeaking(); stopListening(); if (reqCtrl) { reqCtrl.cancelled = true; reqCtrl.abort(); } busy = false;
+  renderHistory(); promptEl.textContent = 'Tap the orb and speak, or type below.'; retryBtn.classList.remove('show'); setState('idle');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); if (cfg.key) closeModal(); } });
+
+/* ---------- boot ---------- */
+renderHistory();
+if (!history.length) promptEl.textContent = 'Tap the orb and speak, or type below.';
+setState('idle');
+if (!cfg.key) openModal();
+</script>
 </body>
 </html>
