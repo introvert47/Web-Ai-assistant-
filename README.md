@@ -1,57 +1,95 @@
-# Voice Chat (AI Companion)
+uma — Voice & Text AI Companion
 
-A single-file voice and text AI friend with a glossy purple orb. Tap the orb and talk, or type. It uses Google Gemini to think and (optionally) to speak, and runs entirely in your browser.
+Luma is a single-file, responsive Material You (Material Design 3) voice and text AI companion powered by the Google Gemini API. It runs entirely in the browser with no backend required and adapts seamlessly between mobile phones and desktop screens.
 
-## Quick start
+Features
 
-1. Open `voice-companion.html` in Chrome or Edge (best for voice input).
-2. Paste a free Gemini key when the settings sheet opens. Get one at https://aistudio.google.com/app/apikey.
-3. Tap **Save & continue**, then tap the orb and speak, or type in the box.
+Responsive Material You UI
 
-## Using it
+Mobile: Compact top bar with persona switcher pill, centered reactive orb, contextual starter chips, floating prompt dock, and slide-up conversation bottom sheet.
 
-| Control | What it does |
-| --- | --- |
-| Orb or mic button | Start listening. Tap again to finish and send |
-| Orb or stop button while it thinks | Cancel the request |
-| Orb or stop button while it speaks | Stop speaking |
-| Type + Enter or the send arrow | Send a text message (the mic button turns into send once you type) |
-| Chat bubble (bottom left) | Open the full conversation |
-| Trash (top right) | Clear the conversation |
-| Sliders (top left) | Settings |
+Desktop (>= 900px): Full-viewport layout with a left Navigation Rail, centered voice stage, and collapsible right-hand transcript sidebar.
 
-The orb shows what is happening: it ripples while listening, pulses slowly while thinking and faster while speaking.
+Dynamic Themes: Five M3 color palettes (Lavender, Ocean, Sage, Sunset, Mocha) with Light, Dark, and System mode support, plus optional auto-tinting to match the active persona.
 
-## Settings
+Reactive Voice Orb
 
-- **Gemini API key:** stored only in this browser and sent straight to Google.
-- **Brain:** Fast (lighter, quicker) or Smart (deeper). If one is overloaded, the app tries the other automatically.
-- **Voice:** Gemini voice (natural, six voices to pick from), Device voice (free and instant), or Muted. If the Gemini voice fails, it falls back to your device voice.
-- **Hands-free:** after each spoken reply, it starts listening again so you can talk back and forth.
-- **Erase key and conversation:** removes everything this app stored.
+Canvas-based organic waveform ring that breathes during listening/thinking states and reacts in real time to Gemini TTS output via the Web Audio API (AnalyserNode).
 
-## What's different from the first version
+Personas & Custom Persona Builder
 
-- Replies stream in live; errors say what went wrong and show a **Try again** button.
-- Voice input was added (the original only listed it in the hint text), with a clear message if the mic is blocked.
-- You can interrupt: stop it mid-reply or cancel a slow request.
-- Fills the screen on phones, with safe-area support; keeps the phone frame on desktop.
-- No longer needs external scripts (Font Awesome, the Gemini SDK): icons are inline and it talks to the API directly, so it loads faster and works with a single file.
-- Added a custom system prompt that keeps replies spoken-style and honest, a conversation viewer, model and voice choice, and keyboard and screen-reader support.
+Six built-in personas: Luma (Warm Friend), Nova (Sharp Tutor), Sage (Calm Coach), Atlas (Idea Architect), Spark (Storyteller), and Breeze (Language Buddy).
 
-## Privacy and notes
+Create and delete custom personas with your own name, emoji icon, theme color, and system instructions.
 
-- Your key and the last 100 messages live in localStorage. Anyone with access to this browser profile can read them, so avoid shared computers.
-- Messages go from your browser to Google's Gemini API and nowhere else.
-- The model names (`gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-3.1-flash-tts-preview`) are kept from your original. If Google retires one, the error will say "Model not found" and you can change the `MODELS` and `TTS_MODEL` lines near the top of the script.
+Gemini Chat & Streaming TTS
 
-## Troubleshooting
+Models: Gemini 3.5 Flash-Lite (Fast) and Gemini 3.8 Flash (Smart) with automatic fallback.
 
-| Message | Fix |
-| --- | --- |
-| Invalid API key | Re-paste the key in settings |
-| Quota limit reached | Wait a minute, or switch Brain or Voice mode |
-| Model overloaded | Tap **Try again** |
-| Microphone blocked | Allow mic access in browser site settings |
-| Voice input not supported | Use Chrome or Edge, or type |
-| Silent replies | Check Voice isn't set to Muted and your volume is up |
+Voice engines: Gemini 3.8 Flash-Lite TTS, Gemini 3.8 Flash TTS (Studio) (with automatic fallback to gemini-3.1-flash-tts-preview and then browser speechSynthesis), Device voice with adjustable speed (0.75x–1.4x), or Muted.
+
+Configurable reply length (Concise, Balanced, Detailed), hands-free auto-listening, and selectable speech-recognition language (Auto, English US/UK, Urdu, Hindi, Arabic, Spanish, French, German, Japanese).
+
+Transcript & Local Privacy
+
+Message timestamps, one-click Copy, Speak (replay any reply aloud), Export as Markdown (.md), and in-page confirmation dialogs to clear history or erase local data.
+
+Preview mode lets you explore the interface, themes, and personas before adding an API key.
+
+Quick Start
+
+Open luma_companion.html in a modern browser (Chrome, Edge, Safari, or Firefox).
+
+Note: For microphone access (SpeechRecognition) on some browsers, serve the file over https:// or http://localhost rather than opening it directly via file://.
+
+Open Settings (gear icon) and paste your free Gemini API key from Google AI Studio.
+
+Click Test connection to verify your key, then click Save changes.
+
+Tap the orb (or press Space) to speak, or type a message in the dock and press Enter.
+
+Keyboard Shortcuts
+
+Key
+
+Action
+
+Space
+
+Toggle voice listening / stop (when no input or dialog is focused)
+
+Enter
+
+Send typed message
+
+Esc
+
+Close open modals or mobile transcript sheet
+
+Privacy & Storage
+
+All settings, custom personas, conversation history (up to the latest 120 messages), and your Gemini API key are stored locally in your browser's localStorage. Requests go directly from your browser to Google's Gemini API endpoint (generativelanguage.googleapis.com). You can wipe your key and chat history at any time from Settings → Erase API key & conversation.
+
+Browser Support & Notes
+
+Voice Output (TTS): Gemini TTS uses Web Audio API PCM streaming (24 kHz 16-bit mono, with odd-byte chunk alignment). If a Gemini TTS model fails or hits quota limits, Luma falls back to the browser's speechSynthesis API.
+
+Voice Input (STT): Uses the Web Speech API (SpeechRecognition / webkitSpeechRecognition). Browsers without support will show a clear message and let you continue by typing.
+
+Offline / Fonts: Uses Inter from Google Fonts with a native system font fallback (system-ui, -apple-system, Segoe UI, Roboto).
+
+Fixes Included in This Rebuild
+
+Replaced blocked native confirm() dialogs with custom Material You in-page confirmation modals and toast notifications.
+
+Fixed TTS cancellation so pending network fetches abort immediately when you stop playback.
+
+Added a 1-byte carry buffer for odd-byte PCM streaming chunks in Gemini TTS.
+
+Fixed SSE parsing to handle \r\n endings, mid-stream j.error payloads, and trailing buffered data: lines.
+
+Prevented typed messages from being cleared if you press Send while a reply is still streaming.
+
+Surfaced specific speech-recognition errors (not-allowed, audio-capture, network) instead of silently resetting.
+
+Upgraded TTS defaults from gemini-3.1-flash-tts-preview to gemini-3.8-flash-lite-tts / gemini-3.8-flash-tts with graceful fallback.
