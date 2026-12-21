@@ -27,8 +27,7 @@
 
 ## Quick Start
 
-1. Open `luma_companion.html` in a modern browser (Chrome, Edge, Safari, or Firefox).
-   * *Note:* For microphone access (`SpeechRecognition`) on some browsers, serve the file over `https://` or `http://localhost` rather than opening it directly via `file://`.
+1. Open luma link is provided
 2. Open **Settings** (gear icon) and paste your free Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 3. Click **Test connection** to verify your key, then click **Save changes**.
 4. Tap the orb (or press `Space`) to speak, or type a message in the dock and press `Enter`.
